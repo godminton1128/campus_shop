@@ -1,0 +1,7 @@
+<p>
+{% for href, label in nav %}
+<a href="{{ href }}">{{ label }}</a>
+{% if not loop.last %} | {% endif %}
+{% endfor %}
+</p>
+<hr>

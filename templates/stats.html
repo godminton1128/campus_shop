@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>统计</title>
+</head>
+<body>
+{% include 'includes/nav.html' %}
+<h1>数据统计</h1>
+<h2>1. 商品总数</h2>
+<p>{{ total }}</p>
+<h2>2. 每类商品数量</h2>
+<table border="1" cellpadding="4">
+<tr><th>分类</th><th>数量</th></tr>
+{% for r in by_cat %}
+<tr><td>{{ r['category'] }}</td><td>{{ r['cnt'] }}</td></tr>
+{% endfor %}
+</table>
+<h2>3. 所有商品平均价格</h2>
+<p>{% if avg_price is not none %}{{ avg_price | round(2) }}{% else %}—{% endif %}</p>
+<h2>4. 发布商品数量最多的用户</h2>
+<p>
+{% if top_seller %}
+用户ID：{{ top_seller['seller_id'] }}，发布数量：{{ top_seller['cnt'] }}
+{% else %}
+—
+{% endif %}
+</p>
+</body>
+</html>

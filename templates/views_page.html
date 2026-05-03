@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>视图</title>
+</head>
+<body>
+{% include 'includes/nav.html' %}
+<h1>视图数据</h1>
+<h2>1. 已售商品视图</h2>
+<table border="1" cellpadding="4">
+<tr><th>商品名</th><th>买家ID</th></tr>
+{% for r in sold_v %}
+<tr><td>{{ r['item_name'] }}</td><td>{{ r['buyer_id'] }}</td></tr>
+{% endfor %}
+</table>
+<h2>2. 未售商品视图</h2>
+<table border="1" cellpadding="4">
+<tr><th>商品ID</th><th>名称</th><th>分类</th><th>价格</th><th>卖家</th></tr>
+{% for r in unsold_v %}
+<tr>
+<td>{{ r['item_id'] }}</td>
+<td>{{ r['item_name'] }}</td>
+<td>{{ r['category'] }}</td>
+<td>{{ r['price'] }}</td>
+<td>{{ r['seller_id'] }}</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

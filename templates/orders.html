@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>订单列表</title>
+</head>
+<body>
+{% include 'includes/nav.html' %}
+<h1>订单列表</h1>
+<table border="1" cellpadding="4">
+<tr><th>订单ID</th><th>商品名</th><th>买家</th><th>日期</th></tr>
+{% for order in orders %}
+<tr>
+<td>{{ order['order_id'] }}</td>
+<td>{{ order['item_name'] }}</td>
+<td>{{ order['buyer_name'] }}</td>
+<td>{{ order['order_date'] }}</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

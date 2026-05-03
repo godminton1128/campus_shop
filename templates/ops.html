@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>数据操作</title>
+</head>
+<body>
+{% include 'includes/nav.html' %}
+<h1>数据操作</h1>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p>{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<h2>1. 插入一个新商品</h2>
+<form method="post">
+<input type="hidden" name="action" value="add">
+<p>商品ID <input name="item_id" required></p>
+<p>名称 <input name="item_name" required></p>
+<p>分类 <input name="category" required></p>
+<p>价格 <input name="price" type="number" step="0.01" required></p>
+<p>卖家ID
+<select name="seller_id">
+{% for u in users_list %}
+<option value="{{ u['user_id'] }}">{{ u['user_id'] }} {{ u['user_name'] }}</option>
+{% endfor %}
+</select></p>
+<button type="submit">插入</button>
+</form>
+
+<h2>2. 修改某商品价格</h2>
+<form method="post">
+<input type="hidden" name="action" value="price">
+<p>商品ID
+<select name="item_id">
+{% for it in items_list %}
+<option value="{{ it['item_id'] }}">{{ it['item_id'] }} {{ it['item_name'] }}</option>
+{% endfor %}
+</select></p>
+<p>新价格 <input name="price" type="number" step="0.01" required></p>
+<button type="submit">修改</button>
+</form>
+
+<h2>3. 删除一个未售出的商品</h2>
+<form method="post" onsubmit="return confirm('确认删除？');">
+<input type="hidden" name="action" value="delete">
+<p>商品ID <input name="item_id" required></p>
+<button type="submit">删除</button>
+</form>
+</body>
+</html>

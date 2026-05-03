@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>商品列表</title>
+</head>
+<body>
+{% include 'includes/nav.html' %}
+<h1>商品列表</h1>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p>{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<table border="1" cellpadding="4">
+<tr><th>商品ID</th><th>名称</th><th>分类</th><th>价格</th><th>状态</th><th>卖家</th><th>购买</th></tr>
+{% for item in items %}
+<tr>
+<td>{{ item['item_id'] }}</td>
+<td>{{ item['item_name'] }}</td>
+<td>{{ item['category'] }}</td>
+<td>{{ item['price'] }}</td>
+<td>{% if item['status'] == 1 %}已售出{% else %}未售出{% endif %}</td>
+<td>{{ item['seller_id'] }}</td>
+<td>
+{% if item['status'] == 0 %}
+<form action="{{ url_for('buy', item_id=item['item_id']) }}" method="post">
+<select name="buyer_id">
+{% for b in buyers %}
+<option value="{{ b['user_id'] }}">{{ b['user_id'] }} {{ b['user_name'] }}</option>
+{% endfor %}
+</select>
+<button type="submit">购买</button>
+</form>
+{% else %}
+—
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

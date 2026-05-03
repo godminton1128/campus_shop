@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>用户列表</title>
+</head>
+<body>
+{% include 'includes/nav.html' %}
+<h1>用户列表</h1>
+<table border="1" cellpadding="4">
+<tr><th>用户ID</th><th>姓名</th><th>手机</th></tr>
+{% for user in users %}
+<tr>
+<td>{{ user['user_id'] }}</td>
+<td>{{ user['user_name'] }}</td>
+<td>{{ user['phone'] }}</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

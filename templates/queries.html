@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>查询</title>
+</head>
+<body>
+{% include 'includes/nav.html' %}
+<h1>查询</h1>
+
+<form method="get" action="{{ url_for('queries') }}">
+<p>展示内容
+<select name="display">
+  <option value="items" {% if (args.get('display') or 'items') == 'items' %}selected{% endif %}>商品列表</option>
+  <option value="sold_buyer" {% if args.get('display') == 'sold_buyer' %}selected{% endif %}>已售商品及买家</option>
+  <option value="orders" {% if args.get('display') == 'orders' %}selected{% endif %}>订单明细：商品名、买家、日期等</option>
+  <option value="seller_bought" {% if args.get('display') == 'seller_bought' %}selected{% endif %}>某卖家：商品是否已被购买</option>
+</select>
+</p>
+<p>状态
+<select name="status">
+  <option value="" {% if not args.get('status', '') %}selected{% endif %}>不限</option>
+  <option value="0" {% if args.get('status') == '0' %}selected{% endif %}>未售出</option>
+  <option value="1" {% if args.get('status') == '1' %}selected{% endif %}>已售出</option>
+</select>
+<p>分类 <input type="text" name="category" value="{{ args.get('category', '') }}" size="20"> </p>
+<p>卖家ID <input type="text" name="seller_id" value="{{ args.get('seller_id', '') }}" size="8"> </p>
+<p>最低价格 <input type="text" name="price_min" value="{{ args.get('price_min', '') }}" size="8"> 最高价格 <input type="text" name="price_max" value="{{ args.get('price_max', '') }}" size="8"></p>
+<p>价格大于 <input type="text" name="price_gt" value="{{ args.get('price_gt', '') }}" size="8"> </p>
+<p>订单筛选：买家
+<select name="buyer_id">
+  <option value="" {% if not args.get('buyer_id', '') %}selected{% endif %}>不限</option>
+  {% for u in users %}
+  <option value="{{ u['user_id'] }}" {% if args.get('buyer_id') == u['user_id'] %}selected{% endif %}>{{ u['user_id'] }} {{ u['user_name'] }}</option>
+  {% endfor %}
+</select>
+<p><button type="submit" name="run" value="1">查询</button></p>
+</form>
+
+{% if error %}<p><strong>{{ error }}</strong></p>{% endif %}
+{% if ran and summary and not error %}<h2>说明</h2><p>{{ summary }}</p>{% endif %}
+{% if ran and not error %}
+  {% if rows and columns %}
+  <h2>结果</h2>
+  <table border="1" cellpadding="4">
+  <tr>
+  {% for key, label in columns %}
+  <th>{{ label }}</th>
+  {% endfor %}
+  </tr>
+  {% for r in rows %}
+  <tr>
+  {% for key, label in columns %}
+  <td>
+  {% if key == 'status' %}
+    {% if r[key] == 1 %}已售出{% else %}未售出{% endif %}
+  {% else %}
+    {{ r[key] if r[key] is not none else '' }}
+  {% endif %}
+  </td>
+  {% endfor %}
+  </tr>
+  {% endfor %}
+  </table>
+  {% else %}
+  <p>无数据</p>
+  {% endif %}
+{% endif %}
+</body>
+</html>
